@@ -18,9 +18,4 @@ public class Voter extends User {
     public void whoAreYou() {
         System.out.println("I am a voter");
     }
-
-    @Override
-    public boolean login() {
-        return false;
-    }
 }

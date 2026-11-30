@@ -8,10 +8,6 @@ public class Candidate extends User{
         this.biography = biography;
     }
 
-    @Override 
-    public boolean login(){
-return true;
-    }
     public void setPosition(String position){
         this.position = position;
     }

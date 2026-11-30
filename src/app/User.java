@@ -49,37 +49,45 @@ public abstract class User {
 
 
 
-    public String getUserID(){
-        return  this.USER_ID;
+    public String getUserID() {
+        return this.USER_ID;
     }
-    public String getEmail(){
+
+    public String getName() {
+        return this.name;
+    }
+
+    public String getEmail() {
         return this.email;
     }
-    public String getPassword(){
+
+    public String getPassword() {
         return this.password;
     }
-    public void setPassword(String password){
 
-        if (verifyPassord(password)){
-
-        
-        this.password = password;
+    public void setPassword(String password) {
+        if (verifyPassord(password)) {
+            this.password = password;
         }
-
-        // fail silently
-    }
-public void setEmail(String email){
-
-    if (verifyEmail(email)){
-        this.email = email;
     }
 
-}
+    public void setEmail(String email) {
+        if (verifyEmail(email)) {
+            this.email = email;
+        }
+    }
 
+    public boolean login(String email, String password) {
+        if (email != null && email.equals(this.email) && password != null && password.equals(this.password)) {
+            System.out.println("Login successful");
+            return true;
+        }
+        System.out.println("Wrong email or password");
+        return false;
+    }
 
-abstract public boolean canVote();
-abstract public void whoAreYou();
-abstract public boolean login();
+    abstract public boolean canVote();
+    abstract public void whoAreYou();
 
 
 
