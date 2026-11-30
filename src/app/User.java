@@ -6,29 +6,25 @@ public abstract class User {
 
     public User(String userID, String email, String password, String name) {
 
-        if (userID == null || userID.trim().isEmpty() || userID.length() != 8){
-            System.err.println("Invalide userid");
+        if (userID == null || userID.trim().isEmpty() || userID.length() != 8) {
+            throw new IllegalArgumentException("Invalid user ID: must be 8 characters");
         }
-        if (name == null || name.trim().isEmpty()){
-            System.err.println("Invalid name;");
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invalid name");
         }
-
-
-        if(!verifyEmail(email) && !verifyPassord(password)){
-System.err.println("invalid email or passow");
-//exit
+        if (!verifyEmail(email) || !verifyPassord(password)) {
+            throw new IllegalArgumentException("Invalid email or password");
         }
 
 
-        this.USER_ID= userID;
+        this.USER_ID = userID;
         this.email = email;
-        this.password = hashPassword(password);
+        this.password = password;
         this.name = name;
     }
 
-    public User(){
-        this("00000","John doe","ashesioop2029", "name");
-
+    public User() {
+        this("00000000", "romaric.lonfonyuy@ashesi.edu.gh", "ashesioo", "John Doe");
     }
 
 
@@ -41,27 +37,17 @@ System.err.println("invalid email or passow");
     }
 
 
-    public boolean verifyEmail(String verifyEmail){
-        
-          if (email == null || email.trim().isEmpty() || !email.contains(".") || !email.contains("@") || !email.endsWith("@ashesi.edu.gh")){
-            System.err.println("Invalid email, please check the correct format. e.g romaric.lonfonyuy@ashesi.edu.gh");
+    public boolean verifyEmail(String email) {
+        if (email == null || email.trim().isEmpty() || !email.contains("@") || !email.contains(".")
+                || !email.endsWith("@ashesi.edu.gh")) {
+            System.err.println("Invalid email. Example: romaric.lonfonyuy@ashesi.edu.gh");
             return false;
         }
         return true;
-
     }
 
 
 
-
-    private String hashPassword(String password){
-        
-        return "hashed password";
-    }
-
-    private String unHassPassword(String password){
-        return "unhashed password";
-    }
 
     public String getUserID(){
         return  this.USER_ID;
