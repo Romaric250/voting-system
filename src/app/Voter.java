@@ -6,7 +6,20 @@ public class Voter extends User {
         this.userType = userType;
     }
 
-    public void castVote(Ballot ballot) {
+    public void castVote(Election election, Ballot ballot) {
+        if (!canVote()) {
+            System.out.println("You cannot vote");
+            return;
+        }
+        if (election == null) {
+            System.out.println("No election");
+            return;
+        }
+        if (ballot == null || !ballot.isComplete()) {
+            System.out.println("Ballot is not complete");
+            return;
+        }
+        election.submitBallot(this, ballot);
     }
 
     @Override
