@@ -1,18 +1,16 @@
 package db;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Db {
-    private static final String USER_FILE = "db/user.csv";
-    private static final String CANDIDATE_FILE = "db/candidate.csv";
-    private static final String ELECTION_FILE = "db/election.csv";
-    private static final String VOTES_FILE = "db/castvotes.csv";
+    private static final String USER_FILE = "db/user.txt";
+    private static final String CANDIDATE_FILE = "db/candidate.txt";
+    private static final String ELECTION_FILE = "db/election.txt";
+    private static final String VOTES_FILE = "db/castvotes.txt";
 
     public static boolean addUser(String userID, String email, String password, String name, String role) {
         String line = clean(userID) + "," + clean(email) + "," + clean(password) + "," + clean(name) + "," + clean(role);
@@ -34,19 +32,15 @@ public class Db {
         if (open) {
             flag = "yes";
         }
-        PrintWriter out = null;
         try {
-            out = new PrintWriter(new FileWriter(ELECTION_FILE));
-            out.println("title,open");
-            out.println(clean(title) + "," + flag);
+            FileWriter out = new FileWriter(ELECTION_FILE);
+            out.write("title,open\n");
+            out.write(clean(title) + "," + flag + "\n");
+            out.close();
             return true;
         } catch (IOException e) {
             System.out.println("Could not save " + ELECTION_FILE);
             return false;
-        } finally {
-            if (out != null) {
-                out.close();
-            }
         }
     }
 
@@ -94,50 +88,41 @@ public class Db {
 
     private static ArrayList<String> read(String file) {
         ArrayList<String> lines = new ArrayList<>();
-        BufferedReader in = null;
+        File dataFile = new File(file);
+        if (!dataFile.exists()) {
+            return lines;
+        }
         try {
-            in = new BufferedReader(new FileReader(file));
-            String line = in.readLine();
+            Scanner in = new Scanner(dataFile);
             boolean first = true;
-            while (line != null) {
+            while (in.hasNextLine()) {
+                String line = in.nextLine();
                 if (!first && !line.trim().equals("")) {
                     lines.add(line);
                 }
                 first = false;
-                line = in.readLine();
             }
+            in.close();
         } catch (IOException e) {
             System.out.println("Could not read " + file);
-        } finally {
-            if (in != null) {
-                try {
-                    in.close();
-                } catch (IOException e) {
-                    System.out.println("Could not close " + file);
-                }
-            }
         }
         return lines;
     }
 
     private static boolean append(String file, String header, String line) {
-        PrintWriter out = null;
         try {
             File dataFile = new File(file);
             boolean writeHeader = !dataFile.exists() || dataFile.length() == 0;
-            out = new PrintWriter(new FileWriter(dataFile, true));
+            FileWriter out = new FileWriter(dataFile, true);
             if (writeHeader) {
-                out.println(header);
+                out.write(header + "\n");
             }
-            out.println(line);
+            out.write(line + "\n");
+            out.close();
             return true;
         } catch (IOException e) {
             System.out.println("Could not save " + file);
             return false;
-        } finally {
-            if (out != null) {
-                out.close();
-            }
         }
     }
 
