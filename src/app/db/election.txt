@@ -1,2 +1,2 @@
 title,open
-Student Government,no
+Student Government,yes
