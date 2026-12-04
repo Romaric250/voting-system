@@ -62,9 +62,10 @@ public class Main {
             System.out.println("4. Open election");
             System.out.println("5. Close election");
             System.out.println("6. Log out");
-            System.out.println("7. Add voter");
-            System.out.println("8. Add candidate");
-            System.out.println("9. Set election title");
+            System.out.println("7. Display candidate Statistics");
+            System.out.println("8. Add voter");
+            System.out.println("9. Add candidate");
+            System.out.println("10. Set election title");
             System.out.println("Choose a number:");
 
             String choice = in.nextLine().trim();
@@ -86,14 +87,18 @@ public class Main {
 
             } else if (choice.equals("6")) {
                 return;
+            } else if (choice.equals("7")){
+                int votes = Db.countVotes("Ada","President");
+                System.out.println(votes);
 
-            } else if (choice.equals("7")) {
+            }
+             else if (choice.equals("8")) {
                 addVoter(in, admin);
 
-            } else if (choice.equals("8")) {
+            } else if (choice.equals("9")) {
                 addCandidate(in, admin, election);
 
-            } else if (choice.equals("9")) {
+            } else if (choice.equals("10")) {
                 setElectionTitle(in, election);
 
             } else {

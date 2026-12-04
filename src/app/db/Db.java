@@ -85,6 +85,21 @@ public class Db {
         }
         return false;
     }
+    
+    public static int countVotes(String candidateName, String position){
+        ArrayList<String> lines =read(VOTES_FILE);
+        int count = 0;
+        for(int i = 0; i< lines.size(); i++){
+            String[] parts = lines.get(i).split(",");
+            if (parts.length >= 3 && parts[1].trim().equalsIgnoreCase(position.trim())&& parts[2].trim().equalsIgnoreCase(candidateName.trim())){
+                count++;
+            }
+
+        }
+        return count;
+    }
+
+          
 
     private static ArrayList<String> read(String file) {
         ArrayList<String> lines = new ArrayList<>();
