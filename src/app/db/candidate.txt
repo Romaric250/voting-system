@@ -1,2 +1,5 @@
 userID,email,password,name,position,biography
 22222222,ada.cand@ashesi.edu.gh,cand1234,Ada,President,I care
+55555555,maria.owusu@ashesi.edu.gh,maria123,Maria,President,Lead the student body
+66666666,jack.mensah@ashesi.edu.gh,jack1234,Jackline,President,Head of the judiciary
+77777777,kwame.asare@ashesi.edu.gh,kwame123,Kwame,President,Manage the records
