@@ -16,13 +16,10 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionListener;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 import java.util.ArrayList;
 
 public class VotingApp extends JFrame {
@@ -35,98 +32,33 @@ public class VotingApp extends JFrame {
     private Voter currentVoter;
     private Admin currentAdmin;
     private String selectedName;
-    private String screen;
-    private String openPosition;
-    private boolean phone;
-    private boolean updating;
 
     public VotingApp() {
         election = new Election("Student Government");
         currentVoter = null;
         currentAdmin = null;
         selectedName = "";
-        screen = "login";
-        openPosition = "";
-        phone = false;
-        updating = false;
 
         setTitle("Ashesi Voting System");
         setSize(1000, 660);
-        setMinimumSize(new Dimension(340, 520));
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent event) {
-                resized();
-            }
-        });
         showLogin();
     }
 
-    private boolean phoneLayout() {
-        if (getWidth() < 100) {
-            return false;
-        }
-        return getWidth() < 720;
-    }
-
-    private void resized() {
-        if (updating) {
-            return;
-        }
-        boolean nowPhone = phoneLayout();
-        if (nowPhone == phone) {
-            return;
-        }
-        phone = nowPhone;
-        updating = true;
-        showSavedScreen();
-        updating = false;
-    }
-
-    private void showSavedScreen() {
-        if (screen.equals("admin")) {
-            showAdmin();
-        } else if (screen.equals("home")) {
-            showHome();
-        } else if (screen.equals("elections")) {
-            showElections();
-        } else if (screen.equals("vote")) {
-            showVote(openPosition);
-        } else if (screen.equals("status")) {
-            showStatus();
-        } else if (screen.equals("help")) {
-            showHelp();
-        } else {
-            showLogin();
-        }
-    }
-
     private void showLogin() {
-        screen = "login";
         currentVoter = null;
         currentAdmin = null;
         clearScreen();
 
         int formWidth = 340;
-        if (phoneLayout()) {
-            formWidth = Math.max(260, getWidth() - 48);
-            JPanel top = new JPanel(new BorderLayout());
-            top.setBackground(RED);
-            top.setPreferredSize(new Dimension(0, 64));
-            JLabel brand = whiteLabel("ASHESI VOTING SYSTEM");
-            brand.setBorder(BorderFactory.createEmptyBorder(20, 16, 16, 16));
-            top.add(brand, BorderLayout.CENTER);
-            add(top, BorderLayout.NORTH);
-        } else {
-            JPanel left = new JPanel(new BorderLayout());
-            left.setBackground(RED);
-            left.setPreferredSize(new Dimension(220, 0));
-            JLabel brand = whiteLabel("ASHESI VOTING SYSTEM");
-            brand.setBorder(BorderFactory.createEmptyBorder(28, 20, 20, 20));
-            left.add(brand, BorderLayout.NORTH);
-            add(left, BorderLayout.WEST);
-        }
+        JPanel left = new JPanel(new BorderLayout());
+        left.setBackground(RED);
+        left.setPreferredSize(new Dimension(220, 0));
+        JLabel brand = whiteLabel("ASHESI VOTING SYSTEM");
+        brand.setBorder(BorderFactory.createEmptyBorder(28, 20, 20, 20));
+        left.add(brand, BorderLayout.NORTH);
+        add(left, BorderLayout.WEST);
 
         JPanel right = new JPanel(new GridBagLayout());
         right.setBackground(CREAM);
@@ -205,7 +137,6 @@ public class VotingApp extends JFrame {
     }
 
     private void showAdmin() {
-        screen = "admin";
         JPanel page = page("Welcome " + currentAdmin.getName() + "!");
         page.add(leftLabel("Admin"));
         page.add(Box.createVerticalStrut(16));
@@ -225,17 +156,11 @@ public class VotingApp extends JFrame {
             showAdmin();
         });
 
-        int buttonCols = 2;
-        int buttonHeight = 44;
-        if (phoneLayout()) {
-            buttonCols = 1;
-            buttonHeight = 96;
-        }
-        JPanel buttons = new JPanel(new GridLayout(0, buttonCols, 12, 8));
+        JPanel buttons = new JPanel(new GridLayout(1, 2, 12, 8));
         buttons.setBackground(CREAM);
         buttons.add(open);
         buttons.add(close);
-        keepShort(buttons, buttonHeight);
+        keepShort(buttons, 44);
         page.add(buttons);
         page.add(Box.createVerticalStrut(16));
 
@@ -327,7 +252,6 @@ public class VotingApp extends JFrame {
     }
 
     private void showHome() {
-        screen = "home";
         JPanel page = page("Welcome " + currentVoter.getName() + "!");
 
         JLabel heading = new JLabel("Student Dashboard");
@@ -337,20 +261,12 @@ public class VotingApp extends JFrame {
         page.add(leftLabel("Participate in your student elections. Make your voice count."));
         page.add(Box.createVerticalStrut(16));
 
-        int statRows = 1;
-        int statCols = 3;
-        int statHeight = 100;
-        if (phoneLayout()) {
-            statRows = 3;
-            statCols = 1;
-            statHeight = 250;
-        }
-        JPanel stats = new JPanel(new GridLayout(statRows, statCols, 12, 12));
+        JPanel stats = new JPanel(new GridLayout(1, 3, 12, 12));
         stats.setBackground(CREAM);
         stats.add(infoCard("Election status", openText()));
         stats.add(infoCard("Voting status", votedText()));
         stats.add(infoCard("Available positions", "" + getPositions().size()));
-        keepShort(stats, statHeight);
+        keepShort(stats, 100);
         page.add(stats);
         page.add(Box.createVerticalStrut(16));
 
@@ -361,7 +277,6 @@ public class VotingApp extends JFrame {
     }
 
     private void showElections() {
-        screen = "elections";
         JPanel page = page("Ashesi Student Elections");
         page.add(leftLabel("Pick a position, then choose one candidate."));
         page.add(Box.createVerticalStrut(16));
@@ -370,8 +285,6 @@ public class VotingApp extends JFrame {
     }
 
     private void showVote(String position) {
-        screen = "vote";
-        openPosition = position;
         selectedName = "";
         JPanel page = page("Cast your votes");
         page.add(leftLabel("Select one candidate. You can only vote once."));
@@ -414,17 +327,11 @@ public class VotingApp extends JFrame {
         submit.setForeground(Color.WHITE);
         submit.addActionListener(e -> submitVote(position));
 
-        int buttonCols = 2;
-        int buttonHeight = 44;
-        if (phoneLayout()) {
-            buttonCols = 1;
-            buttonHeight = 96;
-        }
-        JPanel buttons = new JPanel(new GridLayout(0, buttonCols, 12, 8));
+        JPanel buttons = new JPanel(new GridLayout(1, 2, 12, 8));
         buttons.setBackground(CREAM);
         buttons.add(clear);
         buttons.add(submit);
-        keepShort(buttons, buttonHeight);
+        keepShort(buttons, 44);
         page.add(buttons);
         showPage(page);
     }
@@ -456,7 +363,6 @@ public class VotingApp extends JFrame {
     }
 
     private void showStatus() {
-        screen = "status";
         JPanel page = page("My voting status");
         page.add(sizedInfo("Name", currentVoter.getName()));
         page.add(Box.createVerticalStrut(12));
@@ -475,7 +381,6 @@ public class VotingApp extends JFrame {
     }
 
     private void showHelp() {
-        screen = "help";
         JPanel page = page("Help");
         page.add(instructions());
         showPage(page);
@@ -514,39 +419,23 @@ public class VotingApp extends JFrame {
     }
 
     private JPanel cardGrid() {
-        int columns = 3;
-        if (phoneLayout()) {
-            columns = 1;
-        } else if (getWidth() < 1000) {
-            columns = 2;
-        }
-        JPanel cards = new JPanel(new GridLayout(0, columns, 12, 12));
+        JPanel cards = new JPanel(new GridLayout(0, 3, 12, 12));
         cards.setBackground(CREAM);
         cards.setAlignmentX(Component.LEFT_ALIGNMENT);
         return cards;
     }
 
     private int gridHeight(int count) {
-        int columns = 3;
-        if (phoneLayout()) {
-            columns = 1;
-        } else if (getWidth() < 1000) {
-            columns = 2;
-        }
         int rows = 1;
         if (count > 0) {
-            rows = (count + columns - 1) / columns;
+            rows = (count + 2) / 3;
         }
         return rows * 150 + (rows - 1) * 12;
     }
 
     private void keepShort(JPanel panel, int height) {
-        int width = 860;
-        if (phoneLayout()) {
-            width = Math.max(260, getWidth() - 70);
-        }
-        panel.setPreferredSize(new Dimension(width, height));
-        panel.setMaximumSize(new Dimension(width, height));
+        panel.setPreferredSize(new Dimension(860, height));
+        panel.setMaximumSize(new Dimension(860, height));
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
     }
 
@@ -599,11 +488,7 @@ public class VotingApp extends JFrame {
 
     private void showPage(JPanel page) {
         clearScreen();
-        if (phoneLayout()) {
-            add(sideMenu(), BorderLayout.NORTH);
-        } else {
-            add(sideMenu(), BorderLayout.WEST);
-        }
+        add(sideMenu(), BorderLayout.WEST);
 
         JScrollPane scroll = new JScrollPane(page);
         scroll.setBorder(null);
@@ -617,32 +502,15 @@ public class VotingApp extends JFrame {
         if (currentAdmin != null) {
             JPanel menu = new JPanel();
             menu.setBackground(RED);
-            if (phoneLayout()) {
-                menu.setLayout(new FlowLayout(FlowLayout.LEFT, 6, 6));
-            } else {
-                menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS));
-                menu.setPreferredSize(new Dimension(210, 0));
-                JLabel brand = whiteLabel("ASHESI VOTING SYSTEM");
-                brand.setBorder(BorderFactory.createEmptyBorder(20, 12, 20, 12));
-                menu.add(brand);
-            }
+            menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS));
+            menu.setPreferredSize(new Dimension(210, 0));
+            JLabel brand = whiteLabel("ASHESI VOTING SYSTEM");
+            brand.setBorder(BorderFactory.createEmptyBorder(20, 12, 20, 12));
+            menu.add(brand);
             menu.add(menuButton("Dashboard", e -> showAdmin()));
-            if (!phoneLayout()) {
-                menu.add(Box.createVerticalGlue());
-            }
+            menu.add(Box.createVerticalGlue());
             menu.add(menuButton("Log out", e -> showLogin()));
             return menu;
-        }
-
-        if (phoneLayout()) {
-            JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 6));
-            top.setBackground(RED);
-            top.add(menuButton("Dashboard", e -> showHome()));
-            top.add(menuButton("Elections", e -> showElections()));
-            top.add(menuButton("Status", e -> showStatus()));
-            top.add(menuButton("Help", e -> showHelp()));
-            top.add(menuButton("Log out", e -> showLogin()));
-            return top;
         }
 
         JPanel side = new JPanel();
