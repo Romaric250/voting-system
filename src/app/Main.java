@@ -48,6 +48,7 @@ public class Main {
             System.out.println("4. Open election");
             System.out.println("5. Close election");
             System.out.println("6. Log out");
+            System.out.println("7. Display candidate Statistics");
             System.out.println("Choose a number:");
             String choice = in.nextLine().trim();
 
@@ -64,7 +65,6 @@ public class Main {
             } else if (choice.equals("6")) {
                 return;
             } else if (choice.equals("7")){
-                System.out.println("Testing: ");
                 int votes = Db.countVotes("Ada","President");
                 System.out.println(votes);
 
