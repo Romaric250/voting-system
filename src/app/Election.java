@@ -113,6 +113,10 @@ public class Election {
         return title;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
     public boolean isOpen() {
         return isOpen;
     }
