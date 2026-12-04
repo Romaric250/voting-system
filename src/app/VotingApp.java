@@ -782,4 +782,9 @@ public class VotingApp extends JFrame {
         revalidate();
         repaint();
     }
+
+    public static void main(String[] args) {
+        VotingApp app = new VotingApp();
+        app.setVisible(true);
+    }
 }
