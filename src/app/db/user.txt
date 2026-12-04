@@ -1,4 +1,5 @@
 userID,email,password,name,role
-11111111,admin.user@ashesi.edu.gh,admin123,Ada Admin,admin
-33333333,kofi.voter@ashesi.edu.gh,voter123,Kofi,voter
+11111111,romaric.lonfonyuy@ashesi.edu.gh,admin123,Romaric lonfonyuy,admin
+33333333,kofi.jerry@ashesi.edu.gh,voter123,Kofi,voter
 44444444,ama.mensah@ashesi.edu.gh,ama12345,Ama,voter
+45343434,justice@ashesi.edu.gh,12345678,justice,voter

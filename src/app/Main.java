@@ -7,11 +7,6 @@ public class Main {
 
     public static void main(String[] args) {
 
-        if (needsTypingFix(args)) {
-            restartSoYouCanType();
-            return;
-        }
-
         Scanner in = new Scanner(System.in);
         Election election = new Election("Student Government");
 
@@ -418,46 +413,7 @@ public class Main {
         }
     }
 
-    // CHECK TERMINAL INPUT
-    private static boolean needsTypingFix(String[] args) {
 
-        if (System.getenv("MSYSTEM") == null) {
-            return false;
-        }
-
-        if (System.console() != null) {
-            return false;
-        }
-
-        for (int i = 0; i < args.length; i++) {
-            if (args[i].equals("--typed")) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    // RESTART TERMINAL
-    private static void restartSoYouCanType() {
-
-        try {
-            String classpath = System.getProperty("java.class.path");
-
-            ProcessBuilder builder = new ProcessBuilder(
-                "winpty", "java", "-cp", classpath, "Main", "--typed"
-            );
-
-            builder.inheritIO();
-
-            Process process = builder.start();
-            System.exit(process.waitFor());
-
-        } catch (Exception e) {
-            System.out.println("Could not read the keyboard.");
-            System.out.println("Run this command instead: winpty java Main");
-        }
-    }
 
     // FIND USER
     private static String[] findUser(String email, String password) {
