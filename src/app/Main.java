@@ -63,7 +63,13 @@ public class Main {
                 admin.closeElection(election);
             } else if (choice.equals("6")) {
                 return;
-            } else {
+            } else if (choice.equals("7")){
+                System.out.println("Testing: ");
+                int votes = Db.countVotes("Ada","President");
+                System.out.println(votes);
+
+            }
+            else {
                 System.out.println("Pick a number from the list");
             }
         }

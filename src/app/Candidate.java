@@ -1,3 +1,4 @@
+
 public class Candidate extends User{
     private String position;
     private String biography;
